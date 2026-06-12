@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Dark green theme. Green is the primary color and fuchsia/magenta is its
+   complement, used sparingly for accents and danger. These tokens generate
+   Tailwind color utilities (bg-bg, text-fg, border-edge, bg-primary, etc.). */
+@theme {
+  --color-bg: hsl(150 40% 5%);
+  --color-surface: hsl(150 30% 10%);
+  --color-surface-2: hsl(150 24% 15%);
+  --color-edge: hsl(150 20% 26%);
+  --color-fg: hsl(140 20% 92%);
+  --color-muted: hsl(140 12% 62%);
+  --color-primary: hsl(142 70% 45%);
+  --color-primary-bright: hsl(142 85% 58%);
+  --color-accent: hsl(320 80% 62%);
+}
+
+html,
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tileMerge {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.animate-merge {
+  animation: tileMerge 0.18s ease-out;
+}
